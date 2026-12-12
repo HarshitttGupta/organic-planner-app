@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Organic Chemistry lecture planner with daily checklist and progress tracking.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Organic Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#121725;--line:#283247;--text:#edf3ff;--muted:#9ba9bf;--blue:#72c7ff;--green:#66dfa5}
+*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(circle at top,#17233a 0,#090b12 43%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(720px,100%);margin:auto}.hero{padding:21px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#17243a,#111725 65%);margin-top:12px}
+.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.12em;font-size:.76rem}h1{margin:7px 0 5px;font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.15}.sub{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#0b111d;border:1px solid var(--line);border-radius:13px;padding:10px 6px;text-align:center}.stat strong{display:block;font-size:1.2rem;color:var(--blue)}.stat span{color:var(--muted);font-size:.7rem}
+.progress-wrap{margin-top:17px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.83rem;margin-bottom:7px}.track{height:9px;background:#263147;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#55aaff,#66dfa5);transition:width .2s}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}button{border:1px solid var(--line);background:#17243a;color:var(--text);border-radius:11px;padding:10px 13px;font-weight:700;font-size:.9rem}button.primary{background:#183b57;border-color:#28618a;color:#dff3ff}button:disabled{opacity:.5}
+h2{font-size:1.12rem;margin:25px 3px 11px}.day{display:flex;align-items:flex-start;gap:12px;padding:14px;margin:9px 0;border:1px solid var(--line);border-radius:15px;background:rgba(18,23,37,.96)}.day.today{border-color:#3c8cc4;background:linear-gradient(110deg,#152a40,#121725)}
+.check{width:21px;height:21px;margin:2px 0 0;accent-color:var(--green);flex:0 0 auto}.details{flex:1;min-width:0}.topline{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.date{font-weight:800}.tag{font-size:.68rem;padding:3px 8px;border-radius:20px;color:var(--blue);background:#14283c;border:1px solid #244765}.tag.sun{color:#ffd58a;background:#302719;border-color:#5b4828}.task{margin-top:4px;font-weight:650}.note{color:var(--muted);font-size:.82rem;margin-top:2px}.done .task,.done .date{text-decoration:line-through;color:#8493a6}
+.footer{margin-top:17px;padding:15px;border:1px dashed #34425a;border-radius:14px;color:var(--muted);font-size:.86rem}.footer strong{color:var(--text)}
+.toast{min-height:1.2em;color:var(--green);font-size:.8rem;margin-top:8px}
+@media(max-width:390px){body{padding-left:10px;padding-right:10px}.hero{padding:17px}.day{padding:12px}.stat span{font-size:.65rem}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="eyebrow">JEE • ORGANIC CHEMISTRY</div>
+<h1>Organic Planner</h1>
+<p class="sub">12–23 December 2026 · Daily 2 lectures · Sunday 1 lecture</p>
+<div class="stats">
+<div class="stat"><strong>20</strong><span>Lectures left after today's Lec 5</span></div>
+<div class="stat"><strong>2</strong><span>Normal-day target</span></div>
+<div class="stat"><strong>1</strong><span>Sunday target</span></div>
+</div>
+<div class="progress-wrap">
+<div class="progress-label"><span>Planner progress</span><span id="count">0 / 12 days checked</span></div>
+<div class="track"><div class="bar" id="bar"></div></div>
+</div>
+<div class="actions">
+<button class="primary" id="installBtn" hidden>＋ Install app</button>
+<button id="resetBtn">Reset checklist</button>
+</div>
+<div class="toast" id="status" aria-live="polite"></div>
+</section>
+<h2>Daily targets</h2>
+<div id="schedule">
+<label class="day today"><input class="check" type="checkbox" data-id="d12"><div class="details"><div class="topline"><span class="date">12 Dec · Saturday</span><span class="tag">TODAY</span></div><div class="task">Haloalkane & Haloarene — Lecture 5</div><div class="note">Already watched today · 1 lecture</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d13"><div class="details"><div class="topline"><span class="date">13 Dec · Sunday</span><span class="tag sun">SUNDAY · 1 LEC</span></div><div class="task">Haloalkane & Haloarene — Lecture 6</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d14"><div class="details"><div class="topline"><span class="date">14 Dec · Monday</span></div><div class="task">Haloalkane & Haloarene — Lectures 7–8</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d15"><div class="details"><div class="topline"><span class="date">15 Dec · Tuesday</span></div><div class="task">Alcohols, Phenols & Ethers — Lectures 1–2</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d16"><div class="details"><div class="topline"><span class="date">16 Dec · Wednesday</span></div><div class="task">Alcohols, Phenols & Ethers — Lectures 3–4</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d17"><div class="details"><div class="topline"><span class="date">17 Dec · Thursday</span></div><div class="task">Alcohols, Phenols & Ethers — Lectures 5–6</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d18"><div class="details"><div class="topline"><span class="date">18 Dec · Friday</span></div><div class="task">Aldehydes, Ketones & Carboxylic Acids — Lectures 1–2</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d19"><div class="details"><div class="topline"><span class="date">19 Dec · Saturday</span></div><div class="task">Aldehydes, Ketones & Carboxylic Acids — Lectures 3–4</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d20"><div class="details"><div class="topline"><span class="date">20 Dec · Sunday</span><span class="tag sun">SUNDAY · 1 LEC</span></div><div class="task">Aldehydes, Ketones & Carboxylic Acids — Lecture 5</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d21"><div class="details"><div class="topline"><span class="date">21 Dec · Monday</span></div><div class="task">Aldehydes, Ketones & Carboxylic Acids — Lecture 6<br>Amines — Lecture 1</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d22"><div class="details"><div class="topline"><span class="date">22 Dec · Tuesday</span></div><div class="task">Amines — Lecture 2<br>Biomolecules — Lecture 1</div></div></label>
+<label class="day"><input class="check" type="checkbox" data-id="d23"><div class="details"><div class="topline"><span class="date">23 Dec · Wednesday</span></div><div class="task">Biomolecules — Lectures 2–3</div></div></label>
+</div>
+<section class="footer"><strong>Study rule:</strong> Normal days = 2 lectures. Sunday = 1 lecture. Your checked progress is saved on this device. If you clear browser site data, local progress may be erased.</section>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('.check')],key='organicPlannerPWA_v1';
+try{const saved=JSON.parse(localStorage.getItem(key)||'{}');boxes.forEach(b=>b.checked=!!saved[b.dataset.id])}catch(e){}
+function update(){let done=0;const saved={};boxes.forEach(b=>{saved[b.dataset.id]=b.checked;if(b.checked)done++;b.closest('.day').classList.toggle('done',b.checked)});document.getElementById('count').textContent=`${done} / ${boxes.length} days checked`;document.getElementById('bar').style.width=`${done/boxes.length*100}%`;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}
+boxes.forEach(b=>b.addEventListener('change',update));update();
+document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('Reset all checked days?')){boxes.forEach(b=>b.checked=false);update();document.getElementById('status').textContent='Checklist reset.'}});
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+let installPrompt=null;const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});
+installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true});
+window.addEventListener('appinstalled',()=>{installBtn.hidden=true;document.getElementById('status').textContent='App installed successfully.'});
+</script>
+</body>
+</html>
